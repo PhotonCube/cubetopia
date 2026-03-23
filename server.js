@@ -4,7 +4,9 @@ const { Server } = require('socket.io');
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server, {
+    cors: { origin: "*" }
+});
 
 const accounts = {};
 
@@ -29,4 +31,8 @@ io.on('connection', (client) => {
         console.log(`Client No. ${data.value.clientID} sending type ${data.name} event`);
         io.emit(data.name, data.value);
     });
+});
+
+server.listen(process.env.PORT || 3000, () => {
+    console.log("Server running");
 });
